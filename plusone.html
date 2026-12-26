@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>英単語ドリル</title>
 <meta name="claude:search" content="日本語話者向けの英単語練習アプリ。3061語を25語ずつのブロックに分け、型やテーマ別に学べる。英語から意味を4択で選ぶ、文字カードを並べ替える、意味から英単語を入力する、の3ステップを繰り返し、初回正答率とステップごとの正答率を表示し、進捗を保存する。単語帳アプリや暗記カードに近い。">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
 :root{--bg:#f2f5fa;--card:#fff;--ink:#14213d;--sub:#5b6785;--line:#d5dcea;--acc:#3454d1;--on:#fff;--ok:#1f7a3a;--okb:#e2f5e8;--ng:#b3261e;--ngb:#fde8e6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1525;--card:#18223a;--ink:#e7ecf8;--sub:#98a4c4;--line:#2b3858;--acc:#8ea2ff;--on:#0e1525;--ok:#6fd58c;--okb:#173a27;--ng:#ff8d84;--ngb:#4a1f1d;color-scheme:dark}}
@@ -215,4 +215,12 @@ function result(){const T=B.st.reduce((a,t)=>[a[0]+t.fc,a[1]+t.fn,a[2]+t.ac,a[3]
 ${more?'<button class="btn" id="nb">次のブロックへ</button>':''}<button class="btn ghost" id="hm">ホームへ</button>`;
  if(more)$('#nb').onclick=()=>start(B.i+1);$('#hm').onclick=home}
 home();
+(()=>{let lt=0,sx=0,sy=0;
+document.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});
+document.addEventListener('touchend',e=>{const t=e.changedTouches[0],n=Date.now();
+ if(e.touches.length===0&&n-lt<350&&e.cancelable&&Math.hypot(t.clientX-sx,t.clientY-sy)<10){e.preventDefault();
+  const b=e.target.closest('button,summary');if(b&&!b.closest('.s2'))b.click();
+  const i=e.target.closest('input');if(i)i.focus()}
+ lt=n},{passive:false});
+document.addEventListener('gesturestart',e=>e.preventDefault())})();
 </script></body></html>
